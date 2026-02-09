@@ -66,7 +66,35 @@ body {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: 4px;
-  background: #ffffff;
+  background-color: #faf8f4;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.01) 3px,
+      rgba(0, 0, 0, 0.01) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 5px,
+      rgba(0, 0, 0, 0.008) 5px,
+      rgba(0, 0, 0, 0.008) 6px
+    ),
+    repeating-linear-gradient(
+      120deg,
+      transparent,
+      transparent 7px,
+      rgba(120, 100, 60, 0.015) 7px,
+      rgba(120, 100, 60, 0.015) 8px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 253, 248, 0.6) 0%,
+      rgba(245, 240, 230, 0.3) 50%,
+      rgba(255, 253, 248, 0.6) 100%
+    );
   box-shadow:
     0 4px 6px rgba(0, 0, 0, 0.07),
     0 1px 3px rgba(0, 0, 0, 0.06);
