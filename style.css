@@ -112,11 +112,34 @@ body {
 /* Card content */
 
 .card__content {
+  position: relative;
   padding: 3rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   height: 100%;
+}
+
+.card__content::before {
+  content: '┌';
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 1.25rem;
+  color: #f24e1e;
+  line-height: 1;
+}
+
+.card__content::after {
+  content: '┘';
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 1.25rem;
+  color: #f24e1e;
+  line-height: 1;
 }
 
 .card__name {
@@ -127,14 +150,31 @@ body {
 }
 
 .card__title {
-  font-size: 1.5rem;
+  font-family: 'Courier New', 'Courier', monospace;
+  font-size: 1.35rem;
   color: #555;
   margin-bottom: 0.25rem;
 }
 
 .card__email {
-  font-size: 1.35rem;
+  font-family: 'Courier New', 'Courier', monospace;
+  font-size: 1.2rem;
   color: #777;
+}
+
+/* Blinking cursor */
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.card__email::after {
+  content: '\2588';
+  display: inline-block;
+  margin-left: 2px;
+  font-size: 0.8em;
+  animation: blink 1s step-end infinite;
 }
 
 /* Folder notch */
@@ -213,7 +253,7 @@ body {
 }
 
 .card__github-link:hover {
-  color: #0969da;
+  color: #f24e1e;
 }
 
 .card__github-link svg {
@@ -222,7 +262,16 @@ body {
 }
 
 .card__github-link span {
-  font-size: 1.35rem;
+  font-family: 'Courier New', 'Courier', monospace;
+  font-size: 1.2rem;
+}
+
+.card__github-link span::before {
+  content: '── ';
+}
+
+.card__github-link span::after {
+  content: ' ──';
 }
 
 /* Responsive */
@@ -251,5 +300,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;
+  }
+
+  .card__email::after {
+    animation: none;
   }
 }
